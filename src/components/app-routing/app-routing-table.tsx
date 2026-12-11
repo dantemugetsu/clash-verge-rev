@@ -139,7 +139,7 @@ export const AppRoutingTable = ({
             <TableBody>
               {filtered.map((r) => (
                 <TableRow key={`${r.matchType}:${r.value}:${r.target}`} hover>
-                  <TableCell sx={{ fontFamily: 'monospace' }}>
+                  <TableCell className="mono">
                     {r.value}
                   </TableCell>
                   <TableCell>

@@ -7,7 +7,7 @@ import { Theme as TauriOsTheme } from '@tauri-apps/api/window'
 import { useEffect, useMemo } from 'react'
 
 import { useVerge } from '@/hooks/use-verge'
-import { defaultDarkTheme, defaultTheme } from '@/pages/_theme'
+import { defaultDarkTheme, defaultTheme, terminalDark } from '@/pages/_theme'
 import { useSetThemeMode, useThemeMode } from '@/services/states'
 
 const CSS_INJECTION_SCOPE_ROOT = '[data-css-injection-root]'
@@ -144,6 +144,7 @@ export const useCustomTheme = () => {
   const theme = useMemo(() => {
     const setting = theme_setting || {}
     const dt = mode === 'light' ? defaultTheme : defaultDarkTheme
+    const isDark = mode !== 'light'
     let muiTheme: MuiTheme
 
     try {
@@ -163,12 +164,56 @@ export const useCustomTheme = () => {
             primary: setting.primary_text || dt.primary_text,
             secondary: setting.secondary_text || dt.secondary_text,
           },
-          background: {
-            paper: dt.background_color,
-            default: dt.background_color,
-          },
+          background: isDark
+            ? { paper: terminalDark.surface, default: terminalDark.bg }
+            : { paper: dt.background_color, default: dt.background_color },
+          divider: isDark ? terminalDark.border : 'rgba(0,0,0,0.08)',
         },
         shadows: Array(25).fill('none') as Shadows,
+        components: {
+          MuiButton: {
+            styleOverrides: { root: { textTransform: 'none', borderRadius: 8 } },
+          },
+          MuiTab: {
+            styleOverrides: { root: { textTransform: 'none', fontWeight: 600 } },
+          },
+          MuiPaper: {
+            styleOverrides: {
+              root: isDark
+                ? { backgroundImage: 'none', borderColor: terminalDark.border }
+                : {},
+            },
+          },
+          MuiTableCell: {
+            styleOverrides: {
+              root: isDark ? { borderColor: terminalDark.border } : {},
+              head: isDark
+                ? {
+                    color: terminalDark.muted,
+                    fontWeight: 700,
+                    borderColor: terminalDark.border,
+                  }
+                : {},
+            },
+          },
+          MuiTooltip: {
+            styleOverrides: {
+              tooltip: {
+                fontSize: 12,
+                borderRadius: 8,
+                backgroundColor: isDark ? '#020617' : undefined,
+                border: isDark ? `1px solid ${terminalDark.border}` : undefined,
+              },
+            },
+          },
+          MuiLinearProgress: {
+            styleOverrides: {
+              root: isDark
+                ? { backgroundColor: 'rgba(148,163,184,0.18)' }
+                : {},
+            },
+          },
+        },
         typography: {
           fontFamily: setting.font_family
             ? `${setting.font_family}, ${dt.font_family}`
@@ -201,11 +246,11 @@ export const useCustomTheme = () => {
 
     const rootEle = document.documentElement
     if (rootEle) {
-      const backgroundColor = mode === 'light' ? '#ECECEC' : dt.background_color
-      const selectColor = mode === 'light' ? '#f5f5f5' : '#3E3E3E'
-      const scrollColor = mode === 'light' ? '#90939980' : '#555555'
+      const backgroundColor = mode === 'light' ? '#ECECEC' : terminalDark.bg
+      const selectColor = mode === 'light' ? '#f5f5f5' : terminalDark.surfaceAlt
+      const scrollColor = mode === 'light' ? '#90939980' : terminalDark.borderStrong
       const dividerColor =
-        mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'
+        mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(148, 163, 184, 0.14)'
       rootEle.style.setProperty('--divider-color', dividerColor)
       rootEle.style.setProperty('--background-color', backgroundColor)
       rootEle.style.setProperty('--selection-color', selectColor)
@@ -217,15 +262,15 @@ export const useCustomTheme = () => {
       )
       rootEle.style.setProperty(
         '--window-border-color',
-        mode === 'light' ? '#cccccc' : '#1E1E1E',
+        mode === 'light' ? '#cccccc' : terminalDark.border,
       )
       rootEle.style.setProperty(
         '--scrollbar-bg',
-        mode === 'light' ? '#f1f1f1' : '#2E303D',
+        mode === 'light' ? '#f1f1f1' : terminalDark.bg,
       )
       rootEle.style.setProperty(
         '--scrollbar-thumb',
-        mode === 'light' ? '#c1c1c1' : '#555555',
+        mode === 'light' ? '#c1c1c1' : terminalDark.borderStrong,
       )
       rootEle.style.setProperty(
         '--user-background-image',
@@ -295,9 +340,12 @@ export const useCustomTheme = () => {
           border-color: var(--window-border-color) !important;
         }
 
+        /* Terminal Dark: subtle top-edge highlight on surfaces */
+        ${mode !== 'light' ? `.MuiPaper-root { background-image: none; }` : ''}
+
         /* 确保模态框和对话框也使用暗色主题 */
         .MuiDialog-paper {
-          background-color: ${mode === 'light' ? '#ffffff' : '#2E303D'} !important;
+          background-color: ${mode === 'light' ? '#ffffff' : terminalDark.surface} !important;
         }
 
         /* 移除可能的白色点或线条 */

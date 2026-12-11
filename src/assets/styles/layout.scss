@@ -262,6 +262,30 @@
   }
 }
 
+// ── Terminal Dark polish ────────────────────────────────────────────────────
+// Data / identifier font (JetBrains Mono, tabular figures)
+.mono,
+.font-mono {
+  font-family: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas,
+    'Liberation Mono', Menlo, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+// Active nav item: left accent bar for a console feel
+.layout-content__left .the-menu .MuiListItemButton-root.Mui-selected {
+  position: relative;
+}
+.layout-content__left .the-menu .MuiListItemButton-root.Mui-selected::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--primary-main);
+}
+
 .layout.layout--nav-collapsed {
   --layout-nav-collapsed-width: 72px;
   --layout-nav-item-size: 52px;

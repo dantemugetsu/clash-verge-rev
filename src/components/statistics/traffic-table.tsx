@@ -128,7 +128,7 @@ export const TrafficTable = ({ rows, nameLabel, mode }: Props) => {
                     setCtx({ x: e.clientX, y: e.clientY, row: r })
                   }}
                 >
-                  <TableCell sx={{ fontFamily: 'monospace', maxWidth: 320 }}>
+                  <TableCell className="mono" sx={{ maxWidth: 320 }}>
                     {r.name}
                   </TableCell>
                   <TableCell
