@@ -47,6 +47,8 @@ Three friction points remain, confirmed with the user:
 - A clear **Apply / Reload** affordance and a **saved-vs-live** indicator for profile/merge/script.
 - A **Home** card summarizing app routes + exit state.
 - Clearer English **labels/wording**.
+- Fix **Connections tab** UI: the clashing Downloaded/Uploaded column spacing, and
+  color-separated chains/route so each route is visually distinct.
 
 ## 4. Non-goals (YAGNI)
 
@@ -123,6 +125,23 @@ byte-for-intent (re-serialized, but content unchanged). This makes existing hand
   "Match by full path", "Apply", "Reload config", "Live", "Unsaved changes"). Reuse existing
   `shared.actions.*` where present. Keep keys namespaced under `appRouting.*`.
 
+### 6.5 Connections tab fixes (`connection-table.tsx`, `connection-row-*`)
+- **Downloaded / Uploaded spacing clash.** Cause: `download`/`upload` columns are `width: 76`
+  (60px min) right-aligned with `padding: 8`, so headers `Downloaded`/`Uploaded` and 3-significant-
+  figure values (e.g. `1.23 MB`, `999 MB`) collide/truncate. Fix: widen to `width/min` (~96/84),
+  keep right-align, increase inter-column padding to `10px`, add `fontVariantNumeric: 'tabular-nums'`
+  so digits don't jitter, and give the same treatment to the `dlSpeed`/`ulSpeed` pair for consistency.
+  Purely sizing/style in `baseColumns` + `RowComponent` cell style; no data change.
+- **Chains / route not visually distinct.** Cause: `formatConnectionChains` returns one flat
+  `/ `-joined string rendered as plain text, so every hop/route looks identical. Fix: render
+  chains as **separate colored chips** (one per hop, arrow between) using a deterministic color
+  derived from the hop name (hash → MUI palette), plus distinct chips for `rule` (rule match) and
+  `type`. Implement a small `ChainChips` renderer used by the `chains` (and lightly `rule`) cells;
+  add an optional `cellRender` on `BaseColumn` for React elements while keeping the existing string
+  `cell` for width measurement/export. Colors are theme-aware (light/dark contrast). Mobile
+  `ConnectionRowItem` tag list reuses the same hop chips so both layouts agree.
+- No behavior change to filtering/sorting (sorting still uses the joined string).
+
 ## 7. Error handling / edge cases
 - Rules enhancement missing / empty file → treat as empty; create content on first save.
 - YAML parse failure of the enhancement file → show read-only error + fall back to advanced editor link.
@@ -160,9 +179,8 @@ the fork we install: Node LTS + pnpm (repo uses pnpm — `pnpm-lock.yaml`), and 
 rustup (repo `rust-toolchain.toml`). Then `pnpm install` + `pnpm tauri build` (or `pnpm tauri dev`
 for iteration). Rust MSVC target reuses the installed Build Tools. This is a one-time setup.
 
-## 11. Open decisions (asked at approval)
-1. App rules location: **current profile's Rules enhancement** (recommended — matches app model,
-   live-applies, one profile) vs global Merge (applies to all profiles but more coupling).
-2. Keep the App Routing page in the left nav as a first-class tab (recommended) vs only as a
-   Home card that opens a drawer.
-3. Whether the Home card should also attempt an exit-IP probe (extra request) or stay static.
+## 11. Decisions (resolved)
+1. App rules location: **current profile's Rules enhancement** (chosen — matches app model,
+   live-applies via `save_profile_file`, single profile, and captures existing B529 rules).
+2. App Routing page: **first-class left-nav tab** next to Rules, plus a Home summary card.
+3. Home card: **static** (route count + list + Manage). No exit-IP probe.
