@@ -1,0 +1,23 @@
+{
+  "manage": {
+    "title": "Manage nodes",
+    "hint": "Nodes here appear in the Proxies tab's switching group.",
+    "empty": "No switchable nodes yet — import some above."
+  },
+  "editor": {
+    "title": "Edit node",
+    "jsonHint": "Advanced: edit any field (uuid, ws-opts, reality-opts, flow, etc.) as JSON.",
+    "invalidJson": "Invalid JSON"
+  },
+  "fields": {
+    "name": "Name",
+    "server": "Server",
+    "port": "Port",
+    "type": "Type"
+  },
+  "confirmDelete": {
+    "title": "Delete node",
+    "body": "Remove node {{name}} from this profile? Rules and groups referencing it will be updated."
+  },
+  "deleted": "Deleted node {{name}}"
+}

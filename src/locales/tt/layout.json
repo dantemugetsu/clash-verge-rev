@@ -10,7 +10,8 @@
         "appRouting": "App Routing",
         "logs": "Логлар",
         "unlock": "Test",
-        "settings": "Көйләүләр"
+        "settings": "Көйләүләр",
+        "statistics": "Statistics"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",

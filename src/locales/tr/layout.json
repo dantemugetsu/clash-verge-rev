@@ -10,7 +10,8 @@
         "appRouting": "App Routing",
         "logs": "Günlükler",
         "unlock": "Test",
-        "settings": "Ayarlar"
+        "settings": "Ayarlar",
+        "statistics": "Statistics"
       },
       "menu": {
         "reorderMode": "Menü sıralama modu",

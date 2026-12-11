@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Statistics"
+  },
+  "summary": {
+    "totalDownload": "Total download",
+    "totalUpload": "Total upload",
+    "total": "Total",
+    "activeConnections": "Active connections"
+  },
+  "tabs": {
+    "byApp": "By app",
+    "byHost": "By host"
+  },
+  "columns": {
+    "app": "App",
+    "host": "Host",
+    "download": "Download",
+    "upload": "Upload",
+    "total": "Total",
+    "share": "Share",
+    "connections": "Connections"
+  },
+  "timeline": {
+    "peak": "Peak"
+  },
+  "inspect": {
+    "copyName": "Copy name",
+    "copyPath": "Copy full path",
+    "reveal": "Reveal in Explorer",
+    "searchName": "Search name (Google)",
+    "searchVt": "Hash & search VirusTotal",
+    "hashCopied": "SHA-256 copied: {{hash}}",
+    "hashFailed": "Could not hash file (path not readable)",
+    "copyHost": "Copy host",
+    "googleHost": "Search host (Google)",
+    "openVt": "Open in VirusTotal",
+    "openHost": "Open https://host"
+  }
+}

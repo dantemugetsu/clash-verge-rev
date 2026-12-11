@@ -10,7 +10,8 @@
         "appRouting": "应用分流",
         "logs": "日 志",
         "unlock": "测 试",
-        "settings": "设 置"
+        "settings": "设 置",
+        "statistics": "Statistics"
       },
       "menu": {
         "reorderMode": "菜单排序模式",

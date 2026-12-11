@@ -10,7 +10,8 @@
         "appRouting": "App Routing",
         "logs": "Log",
         "unlock": "Test",
-        "settings": "Pengaturan"
+        "settings": "Pengaturan",
+        "statistics": "Statistics"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",

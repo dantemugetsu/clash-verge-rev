@@ -92,6 +92,8 @@ const STARTUP_LANGUAGE_SECTIONS = [
   'tests',
   'rules',
   'appRouting',
+  'statistics',
+  'nodes',
   'connections',
   'logs',
 ] as const

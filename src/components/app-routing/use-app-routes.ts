@@ -14,13 +14,10 @@ import {
   dumpProfile,
   loadProfile,
   parseAppRules,
-  parseProxies,
   removeAppRule,
   upsertAppRule,
-  upsertProxies,
   type AppRule,
 } from './app-rules'
-import { parseUriList } from './uri-import'
 
 const TEXT_KEY = (uid: string) => ['app-routing', 'profile-text', uid]
 
@@ -43,9 +40,6 @@ export function useAppRoutes() {
 
   const doc = loadProfile(text)
   const rules: AppRule[] = parseAppRules(doc)
-  const proxyNames = parseProxies(doc)
-    .map((p) => p?.name)
-    .filter((n): n is string => Boolean(n))
 
   const applyDoc = useCallback(
     async (nextDoc: ReturnType<typeof loadProfile>) => {
@@ -88,19 +82,6 @@ export function useAppRoutes() {
     [doc, applyDoc],
   )
 
-  const importProxies = useCallback(
-    async (text: string) => {
-      if (!doc) throw new Error('No active profile')
-      const { proxies, errors } = parseUriList(text)
-      if (proxies.length > 0) {
-        await applyDoc(upsertProxies(doc, proxies))
-        await revalidateQuery(['app-routing', 'proxy-view'])
-      }
-      return { added: proxies.length, errors }
-    },
-    [doc, applyDoc],
-  )
-
   const reload = useCallback(async () => {
     const ok = await mutate(() => enhanceProfiles(), {
       id: 'app-routing-reload',
@@ -113,7 +94,6 @@ export function useAppRoutes() {
   return {
     currentUid,
     rules,
-    proxyNames,
     isPending,
     error,
     reload,
@@ -121,6 +101,5 @@ export function useAppRoutes() {
     addRule,
     updateRule,
     deleteRule,
-    importProxies,
   }
 }

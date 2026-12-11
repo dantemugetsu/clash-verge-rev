@@ -113,3 +113,116 @@ export function upsertProxies(doc: RuleDoc, proxies: IProxyConfig[]): RuleDoc {
   }
   return { ...doc, proxies: existing }
 }
+
+export const NODES_GROUP = 'Nodes'
+
+/**
+ * Ensure a switchable `Nodes` select-group exists and contains the given proxy
+ * names (appended, order preserved). If the profile has no MATCH rule at all,
+ * route the default through the group so imported nodes are actually usable.
+ */
+export function upsertIntoNodesGroup(
+  doc: RuleDoc,
+  names: string[],
+  groupName: string = NODES_GROUP,
+): RuleDoc {
+  const groups = Array.isArray(doc['proxy-groups'])
+    ? [...(doc['proxy-groups'] as any[])]
+    : []
+  let idx = groups.findIndex((g) => g?.name === groupName)
+  if (idx === -1) {
+    groups.push({ name: groupName, type: 'select', proxies: [] })
+    idx = groups.length - 1
+  }
+  const group = { ...groups[idx] }
+  const list = Array.isArray(group.proxies) ? [...group.proxies] : []
+  for (const n of names) if (n && !list.includes(n)) list.push(n)
+  group.proxies = list
+  groups[idx] = group
+
+  const rules = Array.isArray(doc.rules) ? [...(doc.rules as any[])] : []
+  const hasMatch = rules.some(
+    (r) => typeof r === 'string' && r.toUpperCase().startsWith('MATCH,'),
+  )
+  if (!hasMatch) rules.push(`MATCH,${groupName}`)
+
+  return { ...doc, 'proxy-groups': groups, rules }
+}
+
+/** Replace a proxy (matched by originalName) in place, preserving array order. */
+export function updateProxy(
+  doc: RuleDoc,
+  originalName: string,
+  proxy: IProxyConfig,
+): RuleDoc {
+  const proxies = Array.isArray(doc.proxies)
+    ? [...(doc.proxies as IProxyConfig[])]
+    : []
+  const idx = proxies.findIndex((p) => p?.name === originalName)
+  if (idx !== -1) proxies[idx] = proxy
+  else proxies.push(proxy)
+
+  // If the node was renamed, rename it everywhere it is referenced.
+  let next: RuleDoc = { ...doc, proxies }
+  if (proxy.name && proxy.name !== originalName) {
+    next = renameReferences(next, originalName, proxy.name)
+  }
+  return next
+}
+
+/** Remove a proxy by name and strip it from all groups + rules that reference it. */
+export function removeProxy(doc: RuleDoc, name: string): RuleDoc {
+  const proxies = Array.isArray(doc.proxies)
+    ? (doc.proxies as IProxyConfig[]).filter((p) => p?.name !== name)
+    : []
+
+  const groups = Array.isArray(doc['proxy-groups'])
+    ? (doc['proxy-groups'] as any[]).map((g) => ({
+        ...g,
+        proxies: Array.isArray(g?.proxies)
+          ? g.proxies.filter((n: string) => n !== name)
+          : g?.proxies,
+      }))
+    : doc['proxy-groups']
+
+  const rules = Array.isArray(doc.rules)
+    ? (doc.rules as any[]).filter((r) => {
+        if (typeof r !== 'string') return true
+        // drop rules whose target (last segment) is the removed node
+        const parts = r.split(',')
+        return parts[parts.length - 1] !== name
+      })
+    : doc.rules
+
+  return { ...doc, proxies, 'proxy-groups': groups, rules }
+}
+
+/** Rename a proxy reference inside groups and rule targets. */
+function renameReferences(
+  doc: RuleDoc,
+  from: string,
+  to: string,
+): RuleDoc {
+  const groups = Array.isArray(doc['proxy-groups'])
+    ? (doc['proxy-groups'] as any[]).map((g) => ({
+        ...g,
+        proxies: Array.isArray(g?.proxies)
+          ? g.proxies.map((n: string) => (n === from ? to : n))
+          : g?.proxies,
+      }))
+    : doc['proxy-groups']
+
+  const rules = Array.isArray(doc.rules)
+    ? (doc.rules as any[]).map((r) => {
+        if (typeof r !== 'string') return r
+        const parts = r.split(',')
+        if (parts[parts.length - 1] === from) {
+          parts[parts.length - 1] = to
+          return parts.join(',')
+        }
+        return r
+      })
+    : doc.rules
+
+  return { ...doc, 'proxy-groups': groups, rules }
+}

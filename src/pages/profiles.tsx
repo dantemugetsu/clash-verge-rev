@@ -27,6 +27,8 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { closeAllConnections } from 'tauri-plugin-mihomo-api'
 
+import { ManageNodesDialog } from '@/components/app-routing/manage-nodes-dialog'
+import { useNodes } from '@/components/app-routing/node-import'
 import {
   BasePage,
   BaseStyledTextField,
@@ -190,6 +192,8 @@ const ProfilePage = () => {
   const mutateLogs = useCallback(() => refetchLogsRef.current(), [])
 
   const viewerRef = useRef<ProfileViewerRef>(null)
+  const [importOpen, setImportOpen] = useState(false)
+  const { nodes, saveNode, deleteNode, importNodes, canEdit } = useNodes()
   const configRef = useRef<DialogRef>(null)
 
   const profileItems = useMemo(() => {
@@ -874,6 +878,15 @@ const ProfilePage = () => {
         >
           {t('shared.actions.new')}
         </Button>
+        <Button
+          variant="outlined"
+          size="small"
+          disabled={!canEdit}
+          sx={{ borderRadius: '6px', whiteSpace: 'nowrap' }}
+          onClick={() => setImportOpen(true)}
+        >
+          {t('appRouting.import.title')}
+        </Button>
       </Stack>
 
       <Box
@@ -980,6 +993,14 @@ const ProfilePage = () => {
         }}
       />
       <ConfigViewer ref={configRef} />
+      <ManageNodesDialog
+        open={importOpen}
+        nodes={nodes}
+        onClose={() => setImportOpen(false)}
+        onSave={saveNode}
+        onDelete={deleteNode}
+        onImport={importNodes}
+      />
     </BasePage>
   )
 }

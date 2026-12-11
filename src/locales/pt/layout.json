@@ -10,7 +10,8 @@
         "appRouting": "App Routing",
         "logs": "Logs",
         "unlock": "Teste",
-        "settings": "Ajustes"
+        "settings": "Ajustes",
+        "statistics": "Statistics"
       },
       "menu": {
         "reorderMode": "Modo de reordenação do menu",

@@ -1,4 +1,5 @@
 import AltRouteRoundedIcon from '@mui/icons-material/AltRouteRounded'
+import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined'
 import DnsOutlinedIcon from '@mui/icons-material/DnsOutlined'
 import ForkRightOutlinedIcon from '@mui/icons-material/ForkRightOutlined'
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined'
@@ -27,6 +28,7 @@ import ProfilePage from './profiles'
 import ProxyPage from './proxies'
 import RulesPage from './rules'
 import SettingPage from './settings'
+import StatisticsPage from './statistics'
 import UnlockPage from './unlock'
 
 type NavigationItem = {
@@ -66,6 +68,11 @@ export const navItems: NavigationItem[] = [
     ...navigationItems.appRouting,
     icon: [<AltRouteRoundedIcon key="mui" />],
     Component: AppRoutingPage,
+  },
+  {
+    ...navigationItems.statistics,
+    icon: [<BarChartOutlinedIcon key="mui" />],
+    Component: StatisticsPage,
   },
   {
     ...navigationItems.logs,

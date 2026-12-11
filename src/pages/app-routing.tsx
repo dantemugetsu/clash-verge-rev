@@ -7,16 +7,8 @@ import { BasePage } from '@/components/base'
 
 const AppRoutingPage = () => {
   const { t } = useTranslation()
-  const {
-    rules,
-    proxyNames,
-    isPending,
-    addRule,
-    updateRule,
-    deleteRule,
-    importProxies,
-    reload,
-  } = useAppRoutes()
+  const { rules, isPending, addRule, updateRule, deleteRule, reload } =
+    useAppRoutes()
 
   return (
     <BasePage
@@ -36,12 +28,10 @@ const AppRoutingPage = () => {
         {!isPending && (
           <AppRoutingTable
             rules={rules}
-            targets={proxyNames}
             onAdd={addRule}
             onUpdate={updateRule}
             onDelete={deleteRule}
             onReload={reload}
-            onImport={importProxies}
           />
         )}
       </Box>

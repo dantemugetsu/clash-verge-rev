@@ -9,6 +9,7 @@ export interface TranslationResources {
         import: string
         manage: string
         reload: string
+        switchHint: string
       }
       dialog: {
         addTitle: string
@@ -253,6 +254,7 @@ export interface TranslationResources {
             proxies: string
             rules: string
             settings: string
+            statistics: string
             unlock: string
           }
         }
@@ -301,6 +303,29 @@ export interface TranslationResources {
         showDescending: string
       }
       page: {
+        title: string
+      }
+    }
+    nodes: {
+      confirmDelete: {
+        body: string
+        title: string
+      }
+      deleted: string
+      editor: {
+        invalidJson: string
+        jsonHint: string
+        title: string
+      }
+      fields: {
+        name: string
+        port: string
+        server: string
+        type: string
+      }
+      manage: {
+        empty: string
+        hint: string
         title: string
       }
     }
@@ -1586,6 +1611,46 @@ export interface TranslationResources {
       window: {
         maximize: string
         minimize: string
+      }
+    }
+    statistics: {
+      columns: {
+        app: string
+        connections: string
+        download: string
+        host: string
+        share: string
+        total: string
+        upload: string
+      }
+      inspect: {
+        copyHost: string
+        copyName: string
+        copyPath: string
+        googleHost: string
+        hashCopied: string
+        hashFailed: string
+        openHost: string
+        openVt: string
+        reveal: string
+        searchName: string
+        searchVt: string
+      }
+      page: {
+        title: string
+      }
+      summary: {
+        activeConnections: string
+        total: string
+        totalDownload: string
+        totalUpload: string
+      }
+      tabs: {
+        byApp: string
+        byHost: string
+      }
+      timeline: {
+        peak: string
       }
     }
     tests: {

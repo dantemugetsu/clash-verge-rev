@@ -17,6 +17,10 @@ export const navigationItems = {
     label: 'layout.components.navigation.tabs.appRouting',
     path: '/app-routing',
   },
+  statistics: {
+    label: 'layout.components.navigation.tabs.statistics',
+    path: '/statistics',
+  },
   logs: { label: 'layout.components.navigation.tabs.logs', path: '/logs' },
   unlock: {
     label: 'layout.components.navigation.tabs.unlock',

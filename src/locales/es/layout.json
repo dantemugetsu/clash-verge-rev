@@ -10,7 +10,8 @@
         "appRouting": "App Routing",
         "logs": "Registros",
         "unlock": "Descubrir",
-        "settings": "Ajustes"
+        "settings": "Ajustes",
+        "statistics": "Statistics"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",

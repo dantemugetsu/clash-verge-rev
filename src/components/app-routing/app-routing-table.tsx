@@ -2,7 +2,6 @@ import {
   AddRounded,
   DeleteRounded,
   EditRounded,
-  FileDownloadRounded,
   RefreshRounded,
 } from '@mui/icons-material'
 import {
@@ -10,6 +9,8 @@ import {
   Button,
   Chip,
   IconButton,
+  MenuItem,
+  Select,
   Stack,
   Table,
   TableBody,
@@ -25,19 +26,15 @@ import { BaseEmpty, BaseSearchBox } from '@/components/base'
 
 import { AppRouteDialog } from './app-route-dialog'
 import type { AppRule } from './app-rules'
-import { ImportNodesDialog } from './import-nodes-dialog'
-import type { UriImportError } from './uri-import'
+import { useRouteTargets } from './use-route-targets'
 
 interface Props {
   rules: AppRule[]
-  targets: string[]
+  targets?: string[]
   onAdd: (r: Omit<AppRule, 'index'>) => Promise<void>
   onUpdate: (oldRule: AppRule, r: Omit<AppRule, 'index'>) => Promise<void>
   onDelete: (r: AppRule) => Promise<void>
   onReload: () => Promise<unknown>
-  onImport: (
-    text: string,
-  ) => Promise<{ added: number; errors: UriImportError[] }>
 }
 
 export const AppRoutingTable = ({
@@ -47,13 +44,36 @@ export const AppRoutingTable = ({
   onUpdate,
   onDelete,
   onReload,
-  onImport,
 }: Props) => {
   const { t } = useTranslation()
+  const viewTargets = useRouteTargets()
   const [match, setMatch] = useState<(s: string) => boolean>(() => () => true)
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [importOpen, setImportOpen] = useState(false)
   const [editing, setEditing] = useState<AppRule | null>(null)
+  const [switching, setSwitching] = useState<string | null>(null)
+
+  const rowKey = (r: AppRule) => `${r.matchType}:${r.value}:${r.target}`
+  const options = Array.from(
+    new Set([
+      ...(targets ?? []),
+      ...viewTargets,
+      ...rules.map((r) => r.target),
+    ]),
+  )
+
+  const quickSwitch = async (r: AppRule, target: string) => {
+    if (target === r.target) return
+    setSwitching(rowKey(r))
+    try {
+      await onUpdate(r, {
+        matchType: r.matchType,
+        value: r.value,
+        target,
+      })
+    } finally {
+      setSwitching(null)
+    }
+  }
 
   const filtered = rules.filter((r) => match(r.value) || match(r.target))
 
@@ -87,16 +107,6 @@ export const AppRoutingTable = ({
         >
           {t('appRouting.actions.add')}
         </Button>
-        <Tooltip title={t('appRouting.import.title')}>
-          <Button
-            size="small"
-            variant="outlined"
-            startIcon={<FileDownloadRounded />}
-            onClick={() => setImportOpen(true)}
-          >
-            {t('appRouting.actions.import')}
-          </Button>
-        </Tooltip>
         <Tooltip title={t('appRouting.actions.reload')}>
           <Button
             size="small"
@@ -143,12 +153,25 @@ export const AppRoutingTable = ({
                     />
                   </TableCell>
                   <TableCell>
-                    <Chip
-                      size="small"
-                      color="primary"
-                      variant="outlined"
-                      label={r.target}
-                    />
+                    <Tooltip title={t('appRouting.actions.switchHint')}>
+                      <Select
+                        size="small"
+                        value={r.target}
+                        disabled={switching === rowKey(r)}
+                        onChange={(e) => quickSwitch(r, e.target.value)}
+                        sx={{
+                          minWidth: 170,
+                          fontSize: 13,
+                          '& .MuiSelect-select': { py: 0.5 },
+                        }}
+                      >
+                        {options.map((opt) => (
+                          <MenuItem key={opt} value={opt} dense>
+                            {opt}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </Tooltip>
                   </TableCell>
                   <TableCell align="right">
                     <IconButton
@@ -185,12 +208,6 @@ export const AppRoutingTable = ({
         targets={targets}
         onClose={() => setDialogOpen(false)}
         onSubmit={(r) => (editing ? onUpdate(editing, r) : onAdd(r))}
-      />
-
-      <ImportNodesDialog
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onImport={onImport}
       />
     </Box>
   )
