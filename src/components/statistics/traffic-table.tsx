@@ -99,6 +99,7 @@ export const TrafficTable = ({ rows, nameLabel, mode }: Props) => {
           <Table size="small" stickyHeader>
             <TableHead>
               <TableRow>
+                <TableCell sx={{ width: 36 }}>#</TableCell>
                 <TableCell>{nameLabel}</TableCell>
                 <TableCell align="right">
                   {t('statistics.columns.download')}
@@ -118,7 +119,7 @@ export const TrafficTable = ({ rows, nameLabel, mode }: Props) => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {filtered.map((r) => (
+              {filtered.map((r, idx) => (
                 <TableRow
                   key={r.name}
                   hover
@@ -128,6 +129,9 @@ export const TrafficTable = ({ rows, nameLabel, mode }: Props) => {
                     setCtx({ x: e.clientX, y: e.clientY, row: r })
                   }}
                 >
+                  <TableCell sx={{ color: 'text.disabled', fontSize: 12 }}>
+                    {idx + 1}
+                  </TableCell>
                   <TableCell className="mono" sx={{ maxWidth: 320 }}>
                     {r.name}
                   </TableCell>

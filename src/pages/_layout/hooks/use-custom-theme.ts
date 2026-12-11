@@ -172,10 +172,22 @@ export const useCustomTheme = () => {
         shadows: Array(25).fill('none') as Shadows,
         components: {
           MuiButton: {
-            styleOverrides: { root: { textTransform: 'none', borderRadius: 8 } },
+            styleOverrides: {
+              root: { textTransform: 'none', borderRadius: 8, fontWeight: 600 },
+            },
+          },
+          MuiTabs: {
+            styleOverrides: { indicator: { height: 2, borderRadius: 2 } },
           },
           MuiTab: {
-            styleOverrides: { root: { textTransform: 'none', fontWeight: 600 } },
+            styleOverrides: {
+              root: {
+                textTransform: 'none',
+                fontWeight: 600,
+                fontSize: 13,
+                minHeight: 44,
+              },
+            },
           },
           MuiPaper: {
             styleOverrides: {
@@ -186,14 +198,19 @@ export const useCustomTheme = () => {
           },
           MuiTableCell: {
             styleOverrides: {
-              root: isDark ? { borderColor: terminalDark.border } : {},
-              head: isDark
-                ? {
-                    color: terminalDark.muted,
-                    fontWeight: 700,
-                    borderColor: terminalDark.border,
-                  }
-                : {},
+              root: {
+                padding: '7px 12px',
+                ...(isDark ? { borderColor: terminalDark.border } : {}),
+              },
+              head: {
+                fontWeight: 700,
+                fontSize: 11,
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                ...(isDark
+                  ? { color: terminalDark.muted, borderColor: terminalDark.border }
+                  : {}),
+              },
             },
           },
           MuiTooltip: {
@@ -263,6 +280,14 @@ export const useCustomTheme = () => {
       rootEle.style.setProperty(
         '--window-border-color',
         mode === 'light' ? '#cccccc' : terminalDark.border,
+      )
+      rootEle.style.setProperty(
+        '--surface-color',
+        mode === 'light' ? 'rgba(0,0,0,0.02)' : terminalDark.surface,
+      )
+      rootEle.style.setProperty(
+        '--surface-alt',
+        mode === 'light' ? 'rgba(0,0,0,0.04)' : terminalDark.surfaceAlt,
       )
       rootEle.style.setProperty(
         '--scrollbar-bg',

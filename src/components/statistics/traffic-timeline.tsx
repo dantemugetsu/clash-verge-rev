@@ -47,7 +47,7 @@ export const TrafficTimeline = () => {
     return () => clearInterval(timer)
   }, [])
 
-  const { max, downPath, upPath, w, h } = useMemo(() => {
+  const { max, downPath, upPath, downArea, w, h } = useMemo(() => {
     const width = 800
     const height = 180
     const peak = Math.max(
@@ -63,6 +63,10 @@ export const TrafficTimeline = () => {
       max: peak,
       downPath: toPath((p) => p.down),
       upPath: toPath((p) => p.up),
+      downArea:
+        points.length > 1
+          ? `${toPath((p) => p.down)} L${width},${height} L0,${height} Z`
+          : '',
       w: width,
       h: height,
     }
@@ -100,6 +104,13 @@ export const TrafficTimeline = () => {
           preserveAspectRatio="none"
           style={{ width: '100%', height: '100%', display: 'block' }}
         >
+          <defs>
+            <linearGradient id="downFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={downColor} stopOpacity="0.32" />
+              <stop offset="100%" stopColor={downColor} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {downArea && <path d={downArea} fill="url(#downFill)" stroke="none" />}
           <path d={downPath} fill="none" stroke={downColor} strokeWidth={2} vectorEffect="non-scaling-stroke" />
           <path d={upPath} fill="none" stroke={upColor} strokeWidth={2} vectorEffect="non-scaling-stroke" />
         </svg>

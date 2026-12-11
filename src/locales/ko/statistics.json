@@ -1,6 +1,7 @@
 {
   "page": {
-    "title": "Statistics"
+    "title": "Statistics",
+    "subtitle": "Live traffic observed while the app runs"
   },
   "summary": {
     "totalDownload": "Total download",
@@ -22,7 +23,8 @@
     "connections": "Connections"
   },
   "timeline": {
-    "peak": "Peak"
+    "peak": "Peak",
+    "title": "Throughput"
   },
   "inspect": {
     "copyName": "Copy name",

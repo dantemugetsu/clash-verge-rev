@@ -1637,6 +1637,7 @@ export interface TranslationResources {
         searchVt: string
       }
       page: {
+        subtitle: string
         title: string
       }
       summary: {
@@ -1651,6 +1652,7 @@ export interface TranslationResources {
       }
       timeline: {
         peak: string
+        title: string
       }
     }
     tests: {

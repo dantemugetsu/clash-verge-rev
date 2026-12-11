@@ -272,6 +272,12 @@
 }
 
 // Active nav item: left accent bar for a console feel
+.layout-content__left {
+  background: var(--surface-color);
+}
+.layout-content__left .the-logo {
+  border-bottom: 1px solid var(--divider-color);
+}
 .layout-content__left .the-menu .MuiListItemButton-root.Mui-selected {
   position: relative;
 }
