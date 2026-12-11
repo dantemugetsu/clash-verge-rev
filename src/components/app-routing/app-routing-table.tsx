@@ -2,6 +2,7 @@ import {
   AddRounded,
   DeleteRounded,
   EditRounded,
+  FileDownloadRounded,
   RefreshRounded,
 } from '@mui/icons-material'
 import {
@@ -24,25 +25,34 @@ import { BaseEmpty, BaseSearchBox } from '@/components/base'
 
 import { AppRouteDialog } from './app-route-dialog'
 import type { AppRule } from './app-rules'
+import { ImportNodesDialog } from './import-nodes-dialog'
+import type { UriImportError } from './uri-import'
 
 interface Props {
   rules: AppRule[]
+  targets: string[]
   onAdd: (r: Omit<AppRule, 'index'>) => Promise<void>
   onUpdate: (oldRule: AppRule, r: Omit<AppRule, 'index'>) => Promise<void>
   onDelete: (r: AppRule) => Promise<void>
   onReload: () => Promise<unknown>
+  onImport: (
+    text: string,
+  ) => Promise<{ added: number; errors: UriImportError[] }>
 }
 
 export const AppRoutingTable = ({
   rules,
+  targets,
   onAdd,
   onUpdate,
   onDelete,
   onReload,
+  onImport,
 }: Props) => {
   const { t } = useTranslation()
   const [match, setMatch] = useState<(s: string) => boolean>(() => () => true)
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [importOpen, setImportOpen] = useState(false)
   const [editing, setEditing] = useState<AppRule | null>(null)
 
   const filtered = rules.filter((r) => match(r.value) || match(r.target))
@@ -77,6 +87,16 @@ export const AppRoutingTable = ({
         >
           {t('appRouting.actions.add')}
         </Button>
+        <Tooltip title={t('appRouting.import.title')}>
+          <Button
+            size="small"
+            variant="outlined"
+            startIcon={<FileDownloadRounded />}
+            onClick={() => setImportOpen(true)}
+          >
+            {t('appRouting.actions.import')}
+          </Button>
+        </Tooltip>
         <Tooltip title={t('appRouting.actions.reload')}>
           <Button
             size="small"
@@ -162,8 +182,15 @@ export const AppRoutingTable = ({
         }
         open={dialogOpen}
         initial={editing}
+        targets={targets}
         onClose={() => setDialogOpen(false)}
         onSubmit={(r) => (editing ? onUpdate(editing, r) : onAdd(r))}
+      />
+
+      <ImportNodesDialog
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImport={onImport}
       />
     </Box>
   )

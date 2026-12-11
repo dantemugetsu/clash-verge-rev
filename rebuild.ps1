@@ -51,13 +51,41 @@ if ($NoInstall) {
   return
 }
 
-Write-Host "== [3/3] install (silent) + relaunch ==" -ForegroundColor Cyan
-# Stop only the GUI; the system service keeps the tunnel/core running.
+Write-Host "== [3/3] install + relaunch ==" -ForegroundColor Cyan
+# Stop only the GUI (and orphan WebView2 renderers); the system service keeps the tunnel/core running.
 Get-Process clash-verge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 2
+Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Seconds 3
+
+$installDir = 'C:\Program Files\Clash Verge'
+$installedExe = Join-Path $installDir 'clash-verge.exe'
+$builtExe = 'target\release\clash-verge.exe'
+
+# Run the NSIS installer (registers/updates the service + files). NOTE: a silent
+# /S re-install is frequently a NO-OP when the app is already present (exits 0 but
+# does not replace the exe). We therefore ALWAYS verify and, if needed, copy the
+# freshly built exe over the installed one by hash.
 $proc = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -PassThru
 $proc | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 4
-Start-Process 'C:\Program Files\Clash Verge\clash-verge.exe'
+Start-Sleep -Seconds 3
+
+if (-not (Test-Path $installedExe)) { throw "Installed exe not found at $installedExe" }
+
+$srcHash = (Get-FileHash $builtExe -Algorithm SHA256).Hash
+$dstHash = (Get-FileHash $installedExe -Algorithm SHA256).Hash
+if ($srcHash -ne $dstHash) {
+  Write-Host "   installer did not replace exe (no-op); copying built exe directly..." -ForegroundColor Yellow
+  $copied = $false
+  for ($i = 1; $i -le 6; $i++) {
+    try { Copy-Item -LiteralPath $builtExe -Destination $installedExe -Force -ErrorAction Stop; $copied = $true; break }
+    catch { Write-Host "   copy attempt $i failed: $($_.Exception.Message)" -ForegroundColor DarkYellow; Start-Sleep -Seconds 2 }
+  }
+  if (-not $copied) { throw "Could not replace $installedExe (run this script from an elevated shell)." }
+  $dstHash = (Get-FileHash $installedExe -Algorithm SHA256).Hash
+}
+if ($srcHash -ne $dstHash) { throw "Installed exe hash still mismatched after copy ($srcHash vs $dstHash)" }
+Write-Host "   verified: installed exe == $($srcHash.Substring(0,12))" -ForegroundColor Green
+
+Start-Process $installedExe
 Write-Host '== done. Fork installed and relaunched. ==' -ForegroundColor Green
 Write-Host '   Reminder: keep auto_check_update OFF so official builds do not overwrite the fork.' -ForegroundColor Yellow

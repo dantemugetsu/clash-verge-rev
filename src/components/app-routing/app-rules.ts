@@ -92,3 +92,24 @@ export function loadProfile(text: string): RuleDoc | null {
   const parsed = yaml.load(text)
   return parsed && typeof parsed === 'object' ? (parsed as RuleDoc) : null
 }
+
+/** Read the profile's `proxies:` array. */
+export function parseProxies(doc: RuleDoc | null | undefined): IProxyConfig[] {
+  if (!doc || !Array.isArray(doc.proxies)) return []
+  return doc.proxies as IProxyConfig[]
+}
+
+/** Append proxies not already present (by name); leaves existing ones untouched. */
+export function upsertProxies(doc: RuleDoc, proxies: IProxyConfig[]): RuleDoc {
+  const existing = Array.isArray(doc.proxies)
+    ? [...(doc.proxies as IProxyConfig[])]
+    : []
+  const names = new Set(existing.map((p) => p?.name).filter(Boolean))
+  for (const proxy of proxies) {
+    if (proxy?.name && !names.has(proxy.name)) {
+      existing.push(proxy)
+      names.add(proxy.name)
+    }
+  }
+  return { ...doc, proxies: existing }
+}

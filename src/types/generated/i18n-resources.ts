@@ -6,6 +6,7 @@ export interface TranslationResources {
     appRouting: {
       actions: {
         add: string
+        import: string
         manage: string
         reload: string
       }
@@ -19,6 +20,12 @@ export interface TranslationResources {
       }
       home: {
         empty: string
+      }
+      import: {
+        action: string
+        added: string
+        hint: string
+        title: string
       }
       match: {
         name: string

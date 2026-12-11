@@ -5,6 +5,7 @@
   },
   "actions": {
     "add": "Add app route",
+    "import": "Import nodes",
     "reload": "Reload config",
     "manage": "Manage"
   },
@@ -25,6 +26,12 @@
     "appName": "App (exe name)",
     "appPath": "App (full path)",
     "target": "Send through"
+  },
+  "import": {
+    "title": "Import nodes",
+    "hint": "Paste one share link per line (vless://, vmess://, trojan://, ss://, ssr://, hysteria2://, hy2://, tuic://, anytls://, wireguard://, socks://, http://) or a base64 subscription blob. Nodes are added to the current profile's proxies.",
+    "action": "Import",
+    "added": "Imported {{count}} node(s)"
   },
   "home": {
     "empty": "No app routes yet. Send an app through a chosen outbound."

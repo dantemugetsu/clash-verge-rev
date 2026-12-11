@@ -19,13 +19,20 @@ import { useRunningProcesses } from './use-running-processes'
 interface Props {
   open: boolean
   initial?: AppRule | null
+  targets?: string[]
   onClose: () => void
   onSubmit: (rule: Omit<AppRule, 'index'>) => Promise<void>
 }
 
-export const AppRouteDialog = ({ open, initial, onClose, onSubmit }: Props) => {
+export const AppRouteDialog = ({
+  open,
+  initial,
+  targets: propTargets,
+  onClose,
+  onSubmit,
+}: Props) => {
   const { t } = useTranslation()
-  const targets = useRouteTargets()
+  const viewTargets = useRouteTargets()
   const running = useRunningProcesses(open)
 
   const [matchByPath, setMatchByPath] = useState(initial?.matchType === 'path')
@@ -35,6 +42,9 @@ export const AppRouteDialog = ({ open, initial, onClose, onSubmit }: Props) => {
 
   const options = running.map((p) =>
     matchByPath ? (p.path ?? p.name) : p.name,
+  )
+  const targetOptions = Array.from(
+    new Set([...(propTargets ?? []), ...viewTargets]),
   )
 
   const submit = async () => {
@@ -91,7 +101,7 @@ export const AppRouteDialog = ({ open, initial, onClose, onSubmit }: Props) => {
           )}
         />
         <Autocomplete
-          options={targets}
+          options={targetOptions}
           value={target}
           onChange={(_, v) => v && setTarget(v)}
           renderInput={(params) => (
