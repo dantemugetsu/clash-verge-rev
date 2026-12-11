@@ -3,6 +3,38 @@
 
 export interface TranslationResources {
   translation: {
+    appRouting: {
+      actions: {
+        add: string
+        manage: string
+        reload: string
+      }
+      dialog: {
+        addTitle: string
+        appName: string
+        appPath: string
+        editTitle: string
+        matchByPath: string
+        target: string
+      }
+      home: {
+        empty: string
+      }
+      match: {
+        name: string
+        path: string
+      }
+      page: {
+        subtitle: string
+        title: string
+      }
+      table: {
+        actions: string
+        app: string
+        matchType: string
+        target: string
+      }
+    }
     connections: {
       components: {
         actions: {
@@ -173,6 +205,7 @@ export interface TranslationResources {
         }
         settings: {
           cards: {
+            appRouting: string
             clashInfo: string
             currentProxy: string
             ip: string
@@ -205,6 +238,7 @@ export interface TranslationResources {
             unlock: string
           }
           tabs: {
+            appRouting: string
             connections: string
             home: string
             logs: string
@@ -1589,6 +1623,7 @@ export interface TranslationResources {
           noDisney: string
           originalsOnly: string
           pending: string
+          risky: string
           unsupportedRegion: string
           yes: string
         }

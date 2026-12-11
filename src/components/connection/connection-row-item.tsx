@@ -5,6 +5,8 @@ import { memo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { closeConnection } from 'tauri-plugin-mihomo-api'
 
+import { ChainChips } from '@/components/app-routing/chain-chips'
+
 import { RelativeTime } from './connection-relative-time'
 import type { ConnectionRowView } from './connection-row-view'
 
@@ -87,7 +89,18 @@ export const ConnectionRowItem = memo(
             <span style={tagStyle}>{row.network}</span>
             <span style={tagStyle}>{row.type}</span>
             {row.process && <span style={tagStyle}>{row.process}</span>}
-            {row.chains && <span style={tagStyle}>{row.chains}</span>}
+            {row.chains && (
+              <span
+                style={{
+                  ...tagStyle,
+                  display: 'inline-flex',
+                  border: 'none',
+                  padding: 0,
+                }}
+              >
+                <ChainChips chains={row.chains} />
+              </span>
+            )}
             <span style={tagStyle}>
               <RelativeTime start={row.time} />
             </span>

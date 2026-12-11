@@ -20,7 +20,8 @@
         "tests": "网站测试卡",
         "ip": "IP 信息卡",
         "clashInfo": "Clash 信息卡",
-        "systemInfo": "系统信息卡"
+        "systemInfo": "系统信息卡",
+        "appRouting": "应用分流"
       },
       "title": "首页设置"
     },

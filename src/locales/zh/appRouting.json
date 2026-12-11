@@ -1,0 +1,32 @@
+{
+  "page": {
+    "title": "App Routing",
+    "subtitle": "Send specific apps through a chosen outbound. Rules apply to the current profile and take effect immediately."
+  },
+  "actions": {
+    "add": "Add app route",
+    "reload": "Reload config",
+    "manage": "Manage"
+  },
+  "table": {
+    "app": "App",
+    "matchType": "Match",
+    "target": "Send through",
+    "actions": "Actions"
+  },
+  "match": {
+    "name": "Name",
+    "path": "Path"
+  },
+  "dialog": {
+    "addTitle": "Add app route",
+    "editTitle": "Edit app route",
+    "matchByPath": "Match by full path",
+    "appName": "App (exe name)",
+    "appPath": "App (full path)",
+    "target": "Send through"
+  },
+  "home": {
+    "empty": "No app routes yet. Send an app through a chosen outbound."
+  }
+}

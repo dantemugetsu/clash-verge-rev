@@ -20,7 +20,8 @@
         "tests": "Web Sitesi Testleri Kartı",
         "ip": "IP Bilgi Kartı",
         "clashInfo": "Clash Bilgi Kartları",
-        "systemInfo": "Sistem Bilgi Kartları"
+        "systemInfo": "Sistem Bilgi Kartları",
+        "appRouting": "App Routing"
       },
       "title": "Ana Sayfa Ayarları"
     },

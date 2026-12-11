@@ -20,7 +20,8 @@
         "tests": "Website-Tests-Karte",
         "ip": "IP-Informationen-Karte",
         "clashInfo": "Clash-Informationen-Karten",
-        "systemInfo": "Systeminformationen-Karten"
+        "systemInfo": "Systeminformationen-Karten",
+        "appRouting": "App Routing"
       },
       "title": "Startseite-Einstellungen"
     },

@@ -20,7 +20,8 @@
         "tests": "Cartão de testes de sites",
         "ip": "Cartão de informações de IP",
         "clashInfo": "Cartões de informações do Clash",
-        "systemInfo": "Cartões de informações do sistema"
+        "systemInfo": "Cartões de informações do sistema",
+        "appRouting": "App Routing"
       },
       "title": "Configurações do início"
     },

@@ -8,10 +8,13 @@ import {
   useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
+  type ReactNode,
   type TouchEvent as ReactTouchEvent,
   type UIEvent as ReactUIEvent,
 } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { ChainChips } from '@/components/app-routing/chain-chips'
 
 import {
   ConnectionColumnManager,
@@ -69,6 +72,7 @@ interface BaseColumn {
   maxWidth?: number
   align?: 'left' | 'right'
   cell?: (row: IConnectionsItem, snapshot: TableRowSnapshot) => string
+  cellRender?: (row: IConnectionsItem, snapshot: TableRowSnapshot) => ReactNode
 }
 
 interface DisplayColumn extends BaseColumn {
@@ -238,6 +242,7 @@ const renderCell = (
   row: IConnectionsItem,
   snapshot: TableRowSnapshot,
 ) => {
+  if (column.cellRender) return column.cellRender(row, snapshot)
   if (column.cell) return column.cell(row, snapshot)
   if (column.field === 'time')
     return <RelativeTime start={snapshot.row.start} />
@@ -290,8 +295,9 @@ const RowComponent = memo(
               flex: `0 0 ${column.size}px`,
               minWidth: column.minWidth,
               maxWidth: column.maxWidth,
-              padding: '8px',
+              padding: '8px 10px',
               fontSize: 13,
+              fontVariantNumeric: 'tabular-nums',
               display: 'flex',
               alignItems: 'center',
               justifyContent:
@@ -389,32 +395,32 @@ export const ConnectionTable = (props: Props) => {
       {
         field: 'download',
         headerName: t('shared.labels.downloaded'),
-        width: 76,
-        minWidth: 60,
+        width: 96,
+        minWidth: 84,
         align: 'right',
         cell: (_, snapshot) => snapshot.downloadText,
       },
       {
         field: 'upload',
         headerName: t('shared.labels.uploaded'),
-        width: 76,
-        minWidth: 60,
+        width: 96,
+        minWidth: 84,
         align: 'right',
         cell: (_, snapshot) => snapshot.uploadText,
       },
       {
         field: 'dlSpeed',
         headerName: t('connections.components.fields.dlSpeed'),
-        width: 76,
-        minWidth: 60,
+        width: 96,
+        minWidth: 84,
         align: 'right',
         cell: (_, snapshot) => snapshot.downloadSpeedText,
       },
       {
         field: 'ulSpeed',
         headerName: t('connections.components.fields.ulSpeed'),
-        width: 76,
-        minWidth: 60,
+        width: 96,
+        minWidth: 84,
         align: 'right',
         cell: (_, snapshot) => snapshot.uploadSpeedText,
       },
@@ -423,6 +429,9 @@ export const ConnectionTable = (props: Props) => {
         headerName: t('connections.components.fields.chains'),
         width: 280,
         minWidth: 160,
+        cellRender: (_, snapshot) => (
+          <ChainChips chains={snapshot.chainsText} />
+        ),
       },
       {
         field: 'rule',

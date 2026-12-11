@@ -20,7 +20,8 @@
         "tests": "ウェブサイトテストカード",
         "ip": "IP情報カード",
         "clashInfo": "Clash情報カード",
-        "systemInfo": "システム情報カード"
+        "systemInfo": "システム情報カード",
+        "appRouting": "App Routing"
       },
       "title": "ホーム設定"
     },

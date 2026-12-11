@@ -26,6 +26,7 @@ import { Suspense, lazy, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { BasePage } from '@/components/base'
+import { AppRoutesCard } from '@/components/home/app-routes-card'
 import { ClashModeCard } from '@/components/home/clash-mode-card'
 import { CurrentProxyCard } from '@/components/home/current-proxy-card'
 import { EnhancedCard } from '@/components/home/enhanced-card'
@@ -83,6 +84,7 @@ interface HomeCardsSettings {
   systeminfo: boolean
   test: boolean
   ip: boolean
+  appRouting: boolean
   [key: string]: boolean
 }
 
@@ -97,6 +99,7 @@ const DEFAULT_HOME_CARDS: HomeCardsSettings = {
   systeminfo: true,
   test: true,
   ip: true,
+  appRouting: true,
 }
 
 const serializeCardFlags = (cards: HomeCardsSettings) =>
@@ -218,6 +221,15 @@ const HomeSettingsDialog = ({
             }
             label={t('home.page.settings.cards.systemInfo')}
           />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={cards.appRouting || false}
+                onChange={() => handleToggle('appRouting')}
+              />
+            }
+            label={t('home.page.settings.cards.appRouting')}
+          />
         </FormGroup>
       </DialogContent>
       <DialogActions>
@@ -282,6 +294,7 @@ const HomePage = () => {
 
   const nonCriticalCards = useMemo(
     () => [
+      renderCard('appRouting', <AppRoutesCard />),
       renderCard(
         'traffic',
         <EnhancedCard
